@@ -44,12 +44,19 @@ pnpm format                                # prettier --write .
 
 ## How to work
 
-- **Small steps — non-negotiable.** One file (or one small focused change) per
-  step, then stop, summarize, and ask ("continue with X, or review this
-  first?"). Never chain several file creations in one go. Trivial edits
-  (typos, one-liners) may be batched 2–3 at a time.
-- **Plan before bigger tasks.** For anything touching several files or a new
-  feature, propose a plan and wait for approval before writing code.
+- **Small tasks** (one file or a small focused change): do them in one go. At
+  the end, summarize what changed (files), any choices you made, and how it
+  was checked.
+- **Bigger tasks** (several files or a new feature): first propose a plan and
+  agree on the decisions with me. After approval, implement the whole plan
+  without stopping, then give a summary: what changed, decisions made, how it
+  was verified (tests, typecheck, reviewer), and what I should check by hand.
+  Run the reviewer agent before the final summary. If the plan is large,
+  split it into stages that each fit one reviewable PR (~200–400 lines).
+- **Review map** in every final summary: where to look closely (logic,
+  security, migrations) and what is routine (i18n, types, tests).
+- **Stop and ask mid-task** only if something doesn't match the plan, or a new
+  architecture decision comes up.
 - **Ask before architecture decisions** — schema, endpoints, state placement,
   component architecture, new folders, new libraries, naming of new concepts.
   Give 2–3 options, pros/cons, a recommendation, and the default

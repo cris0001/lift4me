@@ -176,7 +176,8 @@ JWT in HttpOnly cookie, signed with jose.
 
 ## ADR-009: No production deploy in MVP phase
 
-**Status:** Accepted  
+**Status:** Superseded — the app is now deployed to AWS; see
+`docs/DEPLOYMENT.md`  
 **Date:** 2026-06-13
 
 ### Decision
@@ -212,7 +213,8 @@ manually at the end.
 
 ## ADR-011: English-only UI in MVP (no i18n)
 
-**Status:** Accepted  
+**Status:** Superseded — every UI string now ships in English and Polish
+(feature `i18n.ts` files and `lib/i18n/messages.ts`)  
 **Date:** 2026-06-13
 
 ### Decision
@@ -325,7 +327,7 @@ API calls. Shared code at root level only when used across 2+ features.
 
 ## ADR-016: One file per step working style
 
-**Status:** Accepted  
+**Status:** Superseded by ADR-018  
 **Date:** 2026-06-13
 
 ### Context
@@ -370,3 +372,43 @@ with pros/cons and recommendation, then waits for user choice.
 - User can interview-explain every decision
 - Catches mistakes early (when fixable)
 - Trade-off: more friction in workflow, acceptable for portfolio quality
+
+---
+
+## ADR-018: Workflow based on task size
+
+**Status:** Accepted  
+**Date:** 2026-11-29  
+**Supersedes:** ADR-016
+
+### Context
+
+One file per step (ADR-016) helped build an understanding of the app while
+its patterns were still forming. The patterns are now established, and
+automated checks catch most mistakes: lint and typecheck hooks, the test
+suite, CI on every PR, and a `reviewer` subagent that checks changes against
+the project rules. Stopping after every file now mostly slows work down
+without adding much review value.
+
+### Decision
+
+- **Small tasks** (one file or a small focused change): the agent does them
+  in one go, then summarizes what changed, the choices made, and how it was
+  checked.
+- **Bigger tasks** (several files or a new feature): the plan and its
+  decisions are agreed first. After approval the agent implements the whole
+  plan, runs the reviewer, and gives a summary including what to check by
+  hand.
+- The agent stops mid-task only when something doesn't match the plan or a
+  new architecture decision comes up.
+- ADR-017 still applies: architecture decisions get 2–3 options with
+  pros/cons and a recommendation before anything is built.
+
+### Consequences
+
+- Faster delivery; fewer interruptions on routine work
+- Decisions stay with the user (plan approval + ADR-017)
+- Review moves from per-file to the whole diff and the PR
+- Trade-off: larger diffs per review. Mitigated by splitting big plans
+  into stages of one reviewable PR each (~200–400 lines) and by a review
+  map in every summary (what needs close reading vs. what is routine)
